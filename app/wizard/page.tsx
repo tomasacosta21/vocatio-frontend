@@ -34,7 +34,7 @@ export default function WizardPage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   // Animación de transición entre preguntas.
-  const [animClass, setAnimClass] = useState("animate-slide-in-right");
+  const [animClass, setAnimClass] = useState("");
   const [animKey, setAnimKey] = useState(0); // al cambiar, remonta el contenedor y reproduce el slide-in
   const transitioningRef = useRef(false); // evita doble submit durante la transición
 
@@ -47,7 +47,7 @@ export default function WizardPage() {
         setSessionId(res.sessionId);
         setQuestion(res.question);
         setProgress(res.progress ?? INITIAL_PROGRESS);
-        setAnimClass("animate-slide-in-right");
+        setAnimClass("");
         setAnimKey((k) => k + 1);
         setStatus("question");
       })
@@ -159,7 +159,7 @@ export default function WizardPage() {
         )}
       </div>
 
-      <div className="flex-1 px-6 max-w-2xl mx-auto w-full flex flex-col justify-start pt-14 sm:pt-20 md:pt-24 pb-12">
+      <div className="flex-1 px-6 max-w-2xl mx-auto w-full flex flex-col justify-start pt-10 sm:pt-14 md:pt-16 pb-12">
         {status === "error" ? (
           <div
             className="rounded-2xl border p-6 text-center"
@@ -187,8 +187,7 @@ export default function WizardPage() {
         ) : (
           question && (
             <>
-              {/* Contenedor animado de la pregunta: remonta por animKey para
-                  reproducir el slide-in en cada nueva pregunta. */}
+              {/* Se anima la pregunta y su escala; el botón queda estable. */}
               <div key={animKey} className={animClass}>
                 <h2
                   className="text-[28px] sm:text-3xl mb-9 sm:mb-10 leading-tight font-display"
@@ -202,29 +201,29 @@ export default function WizardPage() {
                   onChange={setValue}
                   disabled={status === "submitting"}
                 />
-
-                <button
-                  onClick={enviar}
-                  disabled={value === null || status === "submitting"}
-                  className="w-full py-4 mt-8 rounded-xl font-medium transition-all duration-200"
-                  style={{
-                    backgroundColor:
-                      value !== null && status !== "submitting"
-                        ? "var(--accent)"
-                        : "var(--border)",
-                    color: "var(--white)",
-                    fontFamily: "Inter, sans-serif",
-                    fontSize: "15px",
-                    border: "none",
-                    cursor:
-                      value !== null && status !== "submitting"
-                        ? "pointer"
-                        : "not-allowed",
-                  }}
-                >
-                  {status === "submitting" ? "Enviando..." : "Continuar →"}
-                </button>
               </div>
+
+              <button
+                onClick={enviar}
+                disabled={value === null || status === "submitting"}
+                className="w-full py-4 mt-8 rounded-xl font-medium transition-all duration-200"
+                style={{
+                  backgroundColor:
+                    value !== null && status !== "submitting"
+                      ? "var(--accent)"
+                      : "var(--border)",
+                  color: "var(--white)",
+                  fontFamily: "Inter, sans-serif",
+                  fontSize: "15px",
+                  border: "none",
+                  cursor:
+                    value !== null && status !== "submitting"
+                      ? "pointer"
+                      : "not-allowed",
+                }}
+              >
+                {status === "submitting" ? "Enviando..." : "Continuar →"}
+              </button>
 
               <div className="h-12" />
             </>

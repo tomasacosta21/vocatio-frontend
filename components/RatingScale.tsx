@@ -20,30 +20,18 @@ interface Props {
 export default function RatingScale({ value, onChange, disabled }: Props) {
   return (
     <div className="w-full">
-      {/* Etiquetas contextuales de los extremos */}
-      <div className="flex justify-between mb-3">
-        <span
-          className="text-xs"
-          style={{ color: "var(--ink-light)", fontFamily: "Inter, sans-serif" }}
-        >
-          No me interesa
-        </span>
-        <span
-          className="text-xs"
-          style={{ color: "var(--ink-light)", fontFamily: "Inter, sans-serif" }}
-        >
-          Me interesa mucho
-        </span>
-      </div>
-
-      {/* Fila de círculos (sin línea conectora) */}
-      <div className="flex">
+      <div className="relative flex items-center">
+        <div
+          className="absolute left-[10%] right-[10%] top-1/2 h-px -translate-y-1/2"
+          style={{ backgroundColor: "var(--border)" }}
+          aria-hidden="true"
+        />
         {SCALE.map((option) => {
           const selected = value === option.value;
           return (
             <div
               key={option.value}
-              className="flex items-center justify-center"
+              className="relative z-10 flex items-center justify-center"
               style={{ width: "20%" }}
             >
               <button
