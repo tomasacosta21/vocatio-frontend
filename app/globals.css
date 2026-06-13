@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #F7F7F5;
+  --ink: #1A1A1A;
+  --ink-light: #6B6B6B;
+  --accent: #4F46E5;
+  --accent-soft: #EEF2FF;
+  --border: #E5E5E5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--white);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "DM Serif Display", serif;
+}
+
+/* Escala de respuesta 1–5 del wizard (círculos) */
+.rating-circle {
+  background-color: var(--white);
+  border: 2px solid var(--border);
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rating-circle:not(:disabled) {
+  cursor: pointer;
+}
+
+.rating-circle:hover:not(:disabled):not(.is-selected) {
+  border-color: var(--accent);
+}
+
+.rating-circle.is-selected {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.rating-circle:disabled {
+  cursor: not-allowed;
+}
+
+/* Animaciones de transición entre preguntas del wizard */
+@keyframes slideInRight {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-48px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-48px);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 320ms ease both;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 320ms ease both;
+}
+
+.animate-slide-out-left {
+  animation: slideOutLeft 220ms ease both;
+}
+
+.animate-slide-out-right {
+  animation: slideOutRight 220ms ease both;
+}
