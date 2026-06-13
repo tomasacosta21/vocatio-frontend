@@ -32,7 +32,7 @@ export interface QuestionResponse {
   status: "question";
   sessionId?: string;
   question: InterviewQuestion;
-  // El backend solo envía progress en /answer; en /start no viene.
+  // /start puede no enviar progress; el wizard usa un progreso inicial.
   progress?: InterviewProgress;
 }
 

@@ -15,6 +15,12 @@ import Logo from "@/components/Logo";
 
 type WizardStatus = "loading" | "question" | "submitting" | "error";
 
+const INITIAL_PROGRESS: InterviewProgress = {
+  answered: 0,
+  minQuestions: 8,
+  maxQuestions: 15,
+};
+
 // Duración de la animación de salida (debe coincidir con slideOutLeft en globals.css).
 const EXIT_MS = 220;
 
@@ -40,7 +46,7 @@ export default function WizardPage() {
         }
         setSessionId(res.sessionId);
         setQuestion(res.question);
-        setProgress(res.progress ?? null);
+        setProgress(res.progress ?? INITIAL_PROGRESS);
         setAnimClass("animate-slide-in-right");
         setAnimKey((k) => k + 1);
         setStatus("question");
@@ -127,8 +133,8 @@ export default function WizardPage() {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--white)" }}>
       {/* Header */}
-      <div className="px-6 pt-8 pb-4 max-w-2xl mx-auto w-full">
-        <div className="flex items-center justify-between mb-8">
+      <div className="px-6 pt-8 sm:pt-10 pb-0 max-w-2xl mx-auto w-full">
+        <div className="flex items-center justify-between mb-7">
           <Link
             href="/"
             className="text-sm transition-opacity hover:opacity-70"
@@ -153,7 +159,7 @@ export default function WizardPage() {
         )}
       </div>
 
-      <div className="flex-1 px-6 max-w-2xl mx-auto w-full flex flex-col justify-center">
+      <div className="flex-1 px-6 max-w-2xl mx-auto w-full flex flex-col justify-start pt-14 sm:pt-20 md:pt-24 pb-12">
         {status === "error" ? (
           <div
             className="rounded-2xl border p-6 text-center"
@@ -185,7 +191,7 @@ export default function WizardPage() {
                   reproducir el slide-in en cada nueva pregunta. */}
               <div key={animKey} className={animClass}>
                 <h2
-                  className="text-2xl sm:text-3xl mb-10 leading-snug font-display"
+                  className="text-[28px] sm:text-3xl mb-9 sm:mb-10 leading-tight font-display"
                   style={{ color: "var(--ink)" }}
                 >
                   {question.text}
@@ -218,19 +224,6 @@ export default function WizardPage() {
                 >
                   {status === "submitting" ? "Enviando..." : "Continuar →"}
                 </button>
-              </div>
-
-              {/* Hilo conductor: línea vertical sutil que conecta una pregunta con la siguiente */}
-              <div className="flex justify-center mt-8" aria-hidden="true">
-                <div
-                  style={{
-                    width: 2,
-                    height: 56,
-                    background:
-                      "linear-gradient(to bottom, var(--accent), transparent)",
-                    opacity: 0.4,
-                  }}
-                />
               </div>
 
               <div className="h-12" />

@@ -34,7 +34,7 @@ export default function ProgressBar({ progress, area }: Props) {
   );
 
   return (
-    <div className="w-full mb-10">
+    <div className="w-full">
       <div className="flex items-center justify-between mb-3">
         <p
           className="text-sm"
