@@ -40,7 +40,7 @@ export default function ProgressBar({ progress, area }: Props) {
           className="text-sm"
           style={{ color: "var(--ink-light)", fontFamily: "Inter, sans-serif" }}
         >
-          Pregunta {progress.answered + 1} de hasta {progress.maxQuestions}
+          Pregunta {progress.answered + 1} / ✨
         </p>
         <span
           className="text-xs font-medium px-3 py-1 rounded-full"
