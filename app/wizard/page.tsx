@@ -190,7 +190,7 @@ export default function WizardPage() {
               {/* Se anima la pregunta y su escala; el botón queda estable. */}
               <div key={animKey} className={animClass}>
                 <h2
-                  className="text-[28px] sm:text-3xl mb-9 sm:mb-10 leading-tight font-display"
+                  className="text-center text-[28px] sm:text-3xl mb-9 sm:mb-10 leading-tight font-display"
                   style={{ color: "var(--ink)" }}
                 >
                   {question.text}
