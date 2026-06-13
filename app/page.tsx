@@ -110,9 +110,9 @@ export default function Home() {
           </Link>
           <span
             className="text-sm"
-            style={{ color: "var(--ink-light)", fontFamily: "Inter, sans-serif" }}
+            style={{ color: "var(--ink-light)", fontFamily: "Inter, sans-serif" }} 
           >
-            Entre 8 y 15 preguntas · Adaptado a tus respuestas
+            Entre 8 y 15 preguntas
           </span>
         </div>
       </section>
